@@ -203,6 +203,5 @@
     <Style Selector="StackPanel.NativeSettingsFooter">
         <Setter Property="Background" Value="{DynamicResource NativeToolbarBackground}" />
         <Setter Property="Margin" Value="0" />
-        <Setter Property="Padding" Value="16,10" />
     </Style>
 </Styles>
