@@ -35,6 +35,99 @@ jobs:
       target: macos
       isAot: true
 
+  publish-preview:
+    name: publish macOS preview release
+    needs:
+      - build
+      - build-aot
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Download x64 artifact
+      uses: actions/download-artifact@v8
+      with:
+        name: x64
+        path: publish/x64
+
+    - name: Download arm64 artifact
+      uses: actions/download-artifact@v8
+      with:
+        name: arm64
+        path: publish/arm64
+
+    - name: Download x64 AOT artifact
+      uses: actions/download-artifact@v8
+      with:
+        name: x64-aot
+        path: publish-aot/x64-aot
+
+    - name: Download arm64 AOT artifact
+      uses: actions/download-artifact@v8
+      with:
+        name: arm64-aot
+        path: publish-aot/arm64-aot
+
+    - name: Package native releases
+      shell: bash
+      run: |
+        set -euo pipefail
+        chmod 755 scripts/package-macos-native-release.sh
+        mkdir -p release
+        ./scripts/package-macos-native-release.sh arm64 publish/arm64 \
+          https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-macos-arm64.zip \
+          release/v2rayN-macos-arm64.zip
+        ./scripts/package-macos-native-release.sh x64 publish/x64 \
+          https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-macos-64.zip \
+          release/v2rayN-macos-x64.zip
+        ./scripts/package-macos-native-release.sh arm64 publish-aot/arm64-aot \
+          https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-macos-arm64.zip \
+          release/v2rayN-macos-arm64-aot.zip
+        ./scripts/package-macos-native-release.sh x64 publish-aot/x64-aot \
+          https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-macos-64.zip \
+          release/v2rayN-macos-x64-aot.zip
+
+    - name: Publish preview release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        tag="macos-native-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+        previous_tag="$(gh release list --limit 1 --exclude-drafts --json tagName --jq '.[0].tagName // empty')"
+        {
+          echo "# v2rayN macOS Native Preview"
+          echo
+          echo "## 更新内容"
+          echo
+          if [[ -n "$previous_tag" ]]; then
+            git log "${previous_tag}..HEAD" --pretty=format:'- %s (`%h`)'
+          else
+            git log -10 --pretty=format:'- %s (`%h`)'
+          fi
+          echo
+          echo
+          echo "## 构建说明"
+          echo
+          echo "- 构建提交：\`${GITHUB_SHA}\`"
+          echo "- Actions 运行：\`${GITHUB_RUN_NUMBER}\`"
+          echo "- 平台：macOS arm64 / x64"
+          echo "- 变体：framework-dependent / AOT"
+          echo "- 内置内核：仅 sing-box 与 Xray"
+          echo "- 发布包未进行 Developer ID 签名或公证"
+        } > release-notes.md
+        gh release create "$tag" release/*.zip \
+          --target "$GITHUB_SHA" \
+          --title "v2rayN macOS Native $tag" \
+          --notes-file release-notes.md \
+          --prerelease
+
   release-aot-zip:
     if: inputs.release_tag != ''
     needs: build-aot
