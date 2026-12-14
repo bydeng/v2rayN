@@ -9,8 +9,8 @@
     xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
     xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
     Title="v2rayN"
-    Width="1200"
-    Height="800"
+    Width="1280"
+    Height="820"
     MinWidth="600"
     x:DataType="vms:MainWindowViewModel"
     Design.DataContext="{x:Static dd:DesignData.MainWindow}"
@@ -19,10 +19,10 @@
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
     <dialogHost:DialogHost CloseOnClickAway="True" DisableOpeningAnimation="True">
-        <DockPanel>
+        <DockPanel Classes="NativeWindowRoot">
             <DockPanel Margin="{StaticResource Margin8}" DockPanel.Dock="Top">
                 <ContentControl x:Name="conTheme" DockPanel.Dock="Right" />
-                <Menu Margin="{StaticResource Margin4}">
+                <Menu Classes="NativeAppMenu" Margin="{StaticResource Margin4}">
                     <MenuItem Header="{x:Static resx:ResUI.menuServers}">
                         <MenuItem
                             x:Name="menuAddServerViaClipboard"
@@ -118,6 +118,7 @@
 
             <Grid
                 x:Name="gridMain"
+                Classes="NativeSplit"
                 ColumnDefinitions="1*,10,1*"
                 IsVisible="False">
                 <ContentControl x:Name="tabProfiles" Grid.Column="0" />
@@ -128,6 +129,7 @@
                 <DockPanel x:Name="tabDockPanel" Grid.Column="2">
                     <TabStrip
                         x:Name="tabStripH"
+                        Classes="NativeTabs"
                         Margin="{StaticResource MarginLr8}"
                         DockPanel.Dock="Top">
                         <TabStrip.ItemsPanel>
@@ -138,6 +140,7 @@
                     </TabStrip>
                     <TabStrip
                         x:Name="tabStripV"
+                        Classes="NativeTabs"
                         Margin="{StaticResource MarginLr8}"
                         DockPanel.Dock="Left"
                         IsVisible="False">

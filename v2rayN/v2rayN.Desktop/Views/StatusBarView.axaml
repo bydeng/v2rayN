@@ -10,7 +10,7 @@
     x:DataType="vms:StatusBarViewModel"
     Design.DataContext="{x:Static dd:DesignData.StatusBar}"
     mc:Ignorable="d">
-    <Grid>
+    <Grid Classes="NativeStatusBar">
         <DockPanel Margin="{StaticResource Margin8}">
             <StackPanel
                 Margin="{StaticResource MarginLr8}"

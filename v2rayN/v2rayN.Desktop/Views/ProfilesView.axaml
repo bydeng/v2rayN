@@ -19,9 +19,10 @@
     </UserControl.Resources>
     <Grid>
         <DockPanel>
-            <WrapPanel Margin="2" DockPanel.Dock="Top">
+            <WrapPanel Classes="NativeProfileToolbar" Margin="4,4,4,6" DockPanel.Dock="Top">
                 <ListBox
                     x:Name="lstGroup"
+                    Classes="NativeSubGroups"
                     Margin="{StaticResource MarginLr4}"
                     DisplayMemberBinding="{Binding Remarks}"
                     ItemsSource="{Binding SubItems}"
@@ -104,6 +105,7 @@
 
             <DataGrid
                 x:Name="lstProfiles"
+                Classes="NativeDataGrid"
                 AutoGenerateColumns="False"
                 BorderThickness="1"
                 CanUserAddRows="False"
@@ -112,8 +114,8 @@
                 CanUserReorderColumns="True"
                 CanUserResizeColumns="True"
                 Classes.InsetContent="True"
-                GridLinesVisibility="All"
-                HeadersVisibility="All"
+                GridLinesVisibility="Horizontal"
+                HeadersVisibility="Column"
                 IsReadOnly="False"
                 ItemsSource="{Binding ProfileItems}"
                 ShowRowNumbers="True">

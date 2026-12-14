@@ -605,8 +605,7 @@ public partial class MainWindow : WindowBase<MainWindowViewModel>
     {
         var coreInfo = CoreInfoManager.Instance.GetCoreInfo();
         foreach (var it in coreInfo
-            .Where(t => t.CoreType is not ECoreType.v2fly
-                        and not ECoreType.hysteria))
+            .Where(t => t.CoreType is ECoreType.Xray or ECoreType.sing_box))
         {
             var item = new MenuItem()
             {
